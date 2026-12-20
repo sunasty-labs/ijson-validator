@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: [20, 22, 24]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+      - name: Verify package.json and jsr.json version parity
+        run: |
+          node -e "
+            const fs = require('node:fs');
+            const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8')).version;
+            const jsr = JSON.parse(fs.readFileSync('jsr.json', 'utf8')).version;
+            if (pkg !== jsr) throw new Error('Version mismatch: package.json=' + pkg + ' jsr.json=' + jsr);
+          "
+      - run: npm test
+      - run: node bin/cli.js --help
+      - run: npm pack --dry-run

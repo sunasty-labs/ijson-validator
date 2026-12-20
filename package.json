@@ -1,0 +1,54 @@
+{
+  "name": "ijson-validator",
+  "version": "1.0.0",
+  "description": "Zero-dependency RFC 7493 (I-JSON) validator library and CLI (UTF-8/BOM, duplicate keys, Unicode surrogates/noncharacters, IEEE 754 binary64 bounds).",
+  "type": "module",
+  "main": "./index.js",
+  "types": "./index.d.ts",
+  "bin": {
+    "ijson-validate": "bin/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    }
+  },
+  "files": [
+    "bin/cli.js",
+    "index.js",
+    "index.d.ts",
+    "LICENSE",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test test.js"
+  },
+  "keywords": [
+    "i-json",
+    "ijson",
+    "rfc7493",
+    "rfc-7493",
+    "json",
+    "validator",
+    "duplicate-keys",
+    "utf-8",
+    "unicode",
+    "ieee754",
+    "cli",
+    "zero-dependencies"
+  ],
+  "author": "Sunasty <https://sunasty.com>",
+  "license": "MIT",
+  "homepage": "https://sunasty.com/json-formatter/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sunasty-labs/ijson-validator.git"
+  },
+  "bugs": {
+    "url": "https://github.com/sunasty-labs/ijson-validator/issues"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

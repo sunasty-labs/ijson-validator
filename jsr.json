@@ -1,0 +1,16 @@
+{
+  "name": "@sunasty/ijson-validator",
+  "version": "1.0.0",
+  "license": "MIT",
+  "exports": "./index.js",
+  "publish": {
+    "include": [
+      "index.js",
+      "index.d.ts",
+      "bin/cli.js",
+      "jsr.json",
+      "LICENSE",
+      "README.md"
+    ]
+  }
+}
